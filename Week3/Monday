@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 
 class Student {
@@ -13,6 +14,7 @@ class Student {
         System.out.println("Roll Number: " + rollNumber);
     }
 }
+
 class Employee {
 
     int employeeId;
@@ -26,7 +28,9 @@ class Employee {
         System.out.println("Salary: " + salary);
     }
 }
+
 class Car {
+
     String brand;
     String model;
     double price;
@@ -39,6 +43,7 @@ class Car {
 }
 
 class BankAccount {
+
     long accountNumber;
     double balance;
 
@@ -49,6 +54,7 @@ class BankAccount {
 }
 
 class Mobile {
+
     String brand;
     String model;
     double price;
@@ -57,6 +63,36 @@ class Mobile {
         System.out.println("Mobile Brand: " + brand);
         System.out.println("Mobile Model: " + model);
         System.out.println("Mobile Price: " + price);
+    }
+}
+
+class Rectangle {
+
+    double length;
+    double breadth;
+
+    // Method to calculate area
+    double calculateArea() {
+        return length * breadth;
+    }
+
+    // Method to calculate perimeter
+    double calculatePerimeter() {
+        return 2 * (length + breadth);
+    }
+}
+
+class Book {
+
+    String title;
+    String author;
+    double price;
+
+    // Method to display book details
+    void displayDetails() {
+        System.out.println("Title: " + title);
+        System.out.println("Author: " + author);
+        System.out.println("Price: " + price);
     }
 }
 
@@ -93,17 +129,19 @@ public class Main {
         System.out.print("Enter Roll Number: ");
         s2.rollNumber = sc.nextInt();
         sc.nextLine();
+
         // Displaying both students' details
         System.out.println("\nFirst Student Details:");
         s1.displayDetails();
 
-        System.out.println("Second Student Details:");
+        System.out.println("\nSecond Student Details:");
         s2.displayDetails();
+
 
         // Creating first Employee object
         Employee e1 = new Employee();
 
-        System.out.println("Enter First Employee Details:");
+        System.out.println("\nEnter First Employee Details:");
         System.out.print("Enter Employee ID: ");
         e1.employeeId = sc.nextInt();
         sc.nextLine();
@@ -113,7 +151,6 @@ public class Main {
 
         System.out.print("Enter Salary: ");
         e1.salary = sc.nextDouble();
-
         sc.nextLine();
 
         // Creating second Employee object
@@ -130,6 +167,7 @@ public class Main {
         System.out.print("Enter Salary: ");
         e2.salary = sc.nextDouble();
         sc.nextLine();
+
         // Displaying both employees' details
         System.out.println("\nFirst Employee Details:");
         e1.displayDetails();
@@ -137,10 +175,11 @@ public class Main {
         System.out.println("\nSecond Employee Details:");
         e2.displayDetails();
 
+
         // Creating Car object
         Car c1 = new Car();
 
-        System.out.println("Enter Car Details:");
+        System.out.println("\nEnter Car Details:");
         System.out.print("Enter Brand: ");
         c1.brand = sc.nextLine();
 
@@ -151,16 +190,18 @@ public class Main {
         c1.price = sc.nextDouble();
         sc.nextLine();
 
+
         // Creating BankAccount object
-        BankAccount b1 = new BankAccount();
+        BankAccount ba1 = new BankAccount();
 
         System.out.println("\nEnter Bank Account Details:");
         System.out.print("Enter Account Number: ");
-        b1.accountNumber = sc.nextLong();
+        ba1.accountNumber = sc.nextLong();
 
         System.out.print("Enter Balance: ");
-        b1.balance = sc.nextDouble();
+        ba1.balance = sc.nextDouble();
         sc.nextLine();
+
 
         // Creating Mobile object
         Mobile m1 = new Mobile();
@@ -174,15 +215,88 @@ public class Main {
 
         System.out.print("Enter Price: ");
         m1.price = sc.nextDouble();
+        sc.nextLine();
 
-        // Displaying all details
+
+        // Displaying Car, BankAccount and Mobile details
         System.out.println("\n----- Car Details -----");
         c1.displayDetails();
 
         System.out.println("\n----- Bank Account Details -----");
-        b1.displayDetails();
+        ba1.displayDetails();
 
         System.out.println("\n----- Mobile Details -----");
         m1.displayDetails();
+
+
+        // Creating Rectangle object
+        Rectangle r1 = new Rectangle();
+
+        System.out.println("\nEnter Rectangle Details:");
+        System.out.print("Enter Length: ");
+        r1.length = sc.nextDouble();
+
+        System.out.print("Enter Breadth: ");
+        r1.breadth = sc.nextDouble();
+
+        // Displaying Rectangle area and perimeter
+        System.out.println("\nRectangle Area: " + r1.calculateArea());
+        System.out.println("Rectangle Perimeter: " + r1.calculatePerimeter());
+
+        sc.nextLine();
+
+
+        // Creating three Book objects
+        Book book1 = new Book();
+        Book book2 = new Book();
+        Book book3 = new Book();
+
+        // First Book
+        System.out.println("\nEnter First Book Details:");
+        System.out.print("Enter Title: ");
+        book1.title = sc.nextLine();
+
+        System.out.print("Enter Author: ");
+        book1.author = sc.nextLine();
+
+        System.out.print("Enter Price: ");
+        book1.price = sc.nextDouble();
+        sc.nextLine();
+
+        // Second Book
+        System.out.println("\nEnter Second Book Details:");
+        System.out.print("Enter Title: ");
+        book2.title = sc.nextLine();
+
+        System.out.print("Enter Author: ");
+        book2.author = sc.nextLine();
+
+        System.out.print("Enter Price: ");
+        book2.price = sc.nextDouble();
+        sc.nextLine();
+
+        // Third Book
+        System.out.println("\nEnter Third Book Details:");
+        System.out.print("Enter Title: ");
+        book3.title = sc.nextLine();
+
+        System.out.print("Enter Author: ");
+        book3.author = sc.nextLine();
+
+        System.out.print("Enter Price: ");
+        book3.price = sc.nextDouble();
+
+
+        // Displaying Book details
+        System.out.println("\n----- First Book -----");
+        book1.displayDetails();
+
+        System.out.println("\n----- Second Book -----");
+        book2.displayDetails();
+
+        System.out.println("\n----- Third Book -----");
+        book3.displayDetails();
+
+        
     }
 }
