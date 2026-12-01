@@ -1,0 +1,188 @@
+import java.util.Scanner;
+
+class Student {
+
+    String name;
+    int age;
+    int rollNumber;
+
+    // Method to display student details
+    void displayDetails() {
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Roll Number: " + rollNumber);
+    }
+}
+class Employee {
+
+    int employeeId;
+    String name;
+    double salary;
+
+    // Method to display employee details
+    void displayDetails() {
+        System.out.println("Employee ID: " + employeeId);
+        System.out.println("Name: " + name);
+        System.out.println("Salary: " + salary);
+    }
+}
+class Car {
+    String brand;
+    String model;
+    double price;
+
+    void displayDetails() {
+        System.out.println("Car Brand: " + brand);
+        System.out.println("Car Model: " + model);
+        System.out.println("Car Price: " + price);
+    }
+}
+
+class BankAccount {
+    long accountNumber;
+    double balance;
+
+    void displayDetails() {
+        System.out.println("Account Number: " + accountNumber);
+        System.out.println("Balance: " + balance);
+    }
+}
+
+class Mobile {
+    String brand;
+    String model;
+    double price;
+
+    void displayDetails() {
+        System.out.println("Mobile Brand: " + brand);
+        System.out.println("Mobile Model: " + model);
+        System.out.println("Mobile Price: " + price);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Creating first Student object
+        Student s1 = new Student();
+
+        System.out.println("Enter First Student Details:");
+        System.out.print("Enter Name: ");
+        s1.name = sc.nextLine();
+
+        System.out.print("Enter Age: ");
+        s1.age = sc.nextInt();
+
+        System.out.print("Enter Roll Number: ");
+        s1.rollNumber = sc.nextInt();
+
+        sc.nextLine();
+
+        // Creating second Student object
+        Student s2 = new Student();
+
+        System.out.println("\nEnter Second Student Details:");
+        System.out.print("Enter Name: ");
+        s2.name = sc.nextLine();
+
+        System.out.print("Enter Age: ");
+        s2.age = sc.nextInt();
+
+        System.out.print("Enter Roll Number: ");
+        s2.rollNumber = sc.nextInt();
+        sc.nextLine();
+        // Displaying both students' details
+        System.out.println("\nFirst Student Details:");
+        s1.displayDetails();
+
+        System.out.println("Second Student Details:");
+        s2.displayDetails();
+
+        // Creating first Employee object
+        Employee e1 = new Employee();
+
+        System.out.println("Enter First Employee Details:");
+        System.out.print("Enter Employee ID: ");
+        e1.employeeId = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Enter Name: ");
+        e1.name = sc.nextLine();
+
+        System.out.print("Enter Salary: ");
+        e1.salary = sc.nextDouble();
+
+        sc.nextLine();
+
+        // Creating second Employee object
+        Employee e2 = new Employee();
+
+        System.out.println("\nEnter Second Employee Details:");
+        System.out.print("Enter Employee ID: ");
+        e2.employeeId = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Enter Name: ");
+        e2.name = sc.nextLine();
+
+        System.out.print("Enter Salary: ");
+        e2.salary = sc.nextDouble();
+        sc.nextLine();
+        // Displaying both employees' details
+        System.out.println("\nFirst Employee Details:");
+        e1.displayDetails();
+
+        System.out.println("\nSecond Employee Details:");
+        e2.displayDetails();
+
+        // Creating Car object
+        Car c1 = new Car();
+
+        System.out.println("Enter Car Details:");
+        System.out.print("Enter Brand: ");
+        c1.brand = sc.nextLine();
+
+        System.out.print("Enter Model: ");
+        c1.model = sc.nextLine();
+
+        System.out.print("Enter Price: ");
+        c1.price = sc.nextDouble();
+        sc.nextLine();
+
+        // Creating BankAccount object
+        BankAccount b1 = new BankAccount();
+
+        System.out.println("\nEnter Bank Account Details:");
+        System.out.print("Enter Account Number: ");
+        b1.accountNumber = sc.nextLong();
+
+        System.out.print("Enter Balance: ");
+        b1.balance = sc.nextDouble();
+        sc.nextLine();
+
+        // Creating Mobile object
+        Mobile m1 = new Mobile();
+
+        System.out.println("\nEnter Mobile Details:");
+        System.out.print("Enter Brand: ");
+        m1.brand = sc.nextLine();
+
+        System.out.print("Enter Model: ");
+        m1.model = sc.nextLine();
+
+        System.out.print("Enter Price: ");
+        m1.price = sc.nextDouble();
+
+        // Displaying all details
+        System.out.println("\n----- Car Details -----");
+        c1.displayDetails();
+
+        System.out.println("\n----- Bank Account Details -----");
+        b1.displayDetails();
+
+        System.out.println("\n----- Mobile Details -----");
+        m1.displayDetails();
+    }
+}
