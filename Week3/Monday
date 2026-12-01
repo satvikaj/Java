@@ -294,7 +294,7 @@ public class Main {
         System.out.println("\n----- Second Book -----");
         book2.displayDetails();
 
-        System.out.println("\n----- Third Book -----");
+        System.out.println("\n----- Third Book ----");
         book3.displayDetails();
 
         
