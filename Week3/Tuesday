@@ -1,0 +1,246 @@
+
+import java.util.*;
+
+class Student {
+
+    String name;
+    int age;
+    int rollNumber;
+
+    // 1. No-argument constructor
+    Student() {
+        name = "Unknown";
+        age = 0;
+        rollNumber = 0;
+    }
+
+    // 2. Parameterized constructor
+    Student(String n, int a) {
+        name = n;
+        age = a;
+        rollNumber = 0;
+    }
+
+    // 3. Constructor Overloading
+    Student(String n, int a, int r) {
+        name = n;
+        age = a;
+        rollNumber = r;
+    }
+
+    void display() {
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Roll Number: " + rollNumber);
+        System.out.println("------------------");
+    }
+}
+// Employee class
+class Employee {
+
+    String name;
+    int id;
+    double salary;
+
+    // Parameterized constructor
+    Employee(String n, int i, double s) {
+        name = n;
+        id = i;
+        salary = s;
+    }
+
+    void display() {
+        System.out.println("Employee Name: " + name);
+        System.out.println("Employee ID: " + id);
+        System.out.println("Salary: " + salary);
+    }
+}
+//rectangle class
+class Rectangle{
+    double length;
+    double breadth;
+    Rectangle(double l,double b){
+        length=l;
+        breadth=b;
+    }
+    void display() {
+        System.out.println("Length: " + length);
+        System.out.println("Breadth: " + breadth);
+        System.out.println("Area: " + (length*breadth));
+        System.out.println("Perimeter: " + (2*(length+breadth)));
+    }
+}
+
+class BankAccount {
+
+    long accountNumber;
+    double balance;
+
+    // Parameterized constructor
+    BankAccount(long accNo, double initialBalance) {
+        accountNumber = accNo;
+        balance = initialBalance;
+    }
+
+    // Method to display account details
+    void display() {
+        System.out.println("Account Number: " + accountNumber);
+        System.out.println("Initial Balance: " + balance);
+    }
+}
+
+class Product {
+
+    String name;
+    int productId;
+    double price;
+
+    // 1. No-argument constructor
+    Product() {
+        this("Unknown", 0, 0);
+    }
+
+    // 2. Constructor with one parameter
+    Product(String n) {
+        this(n, 0, 0);
+    }
+
+    // 3. Constructor with two parameters
+    Product(String n, int id) {
+        this(n, id, 0);
+    }
+
+    // 4. Constructor with three parameters
+    Product(String n, int id, double p) {
+        name = n;
+        productId = id;
+        price = p;
+    }
+
+    void display() {
+        System.out.println("Product Name: " + name);
+        System.out.println("Product ID: " + productId);
+        System.out.println("Product Price: " + price);
+        System.out.println("------------------");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Student 1 - No-argument constructor
+        Student s1 = new Student();
+
+        // Student 2 - Parameterized constructor
+        System.out.println("Enter name of Student 2:");
+        String name = sc.nextLine();
+
+        System.out.println("Enter age of Student 2:");
+        int age = sc.nextInt();
+        sc.nextLine();
+
+        Student s2 = new Student(name, age);
+
+        // Student 3 - Parameterized constructor
+        System.out.println("Enter name of Student 3:");
+        String name1 = sc.nextLine();
+
+        System.out.println("Enter age of Student 3:");
+        int age1 = sc.nextInt();
+
+        System.out.println("Enter roll no of Student 3:");
+        int rollNumber = sc.nextInt();
+
+        Student s3 = new Student(name1, age1, rollNumber);
+
+        // Display Student details
+        System.out.println("\n--- Student Details ---");
+        s1.display();
+        s2.display();
+        s3.display();
+        sc.nextLine();
+        // Employee object using constructor
+        System.out.println("\n--- Enter Employee Details ---");
+
+        System.out.println("Enter employee name:");
+        String empName = sc.nextLine();
+
+        System.out.println("Enter employee ID:");
+        int empId = sc.nextInt();
+
+        System.out.println("Enter employee salary:");
+        double salary = sc.nextDouble();
+
+        Employee e1 = new Employee(empName, empId, salary);
+
+        // Display Employee details
+        System.out.println("\n--- Employee Details ---");
+        e1.display();
+        System.out.println("\n---Enter Rectangle Dimensions---");
+        System.out.println("Enter Length of rectangle: ");
+        double length=sc.nextDouble();
+        System.out.println("Enter breadth of rectangle: ");
+        double breadth=sc.nextDouble();
+        Rectangle r=new Rectangle(length,breadth);
+        System.out.println("\n--- Rectangle ---");
+        r.display();
+        // BankAccount object using constructor
+        System.out.println("\n--- Enter Bank Account Details ---");
+
+        System.out.println("Enter account number:");
+        long accNo = sc.nextLong();
+
+        System.out.println("Enter initial balance:");
+        double initialBalance = sc.nextDouble();
+
+        BankAccount b1 = new BankAccount(accNo, initialBalance);
+
+        // Display account details
+        System.out.println("\n--- Bank Account Details ---");
+        b1.display();
+
+        // Product objects using constructor overloading
+        sc.nextLine();
+        System.out.println("\n--- Product Details ---");
+
+        // 1. No-argument constructor
+        Product p1 = new Product();
+
+        // 2. Constructor with one argument
+        System.out.println("Enter product name:");
+        String productName = sc.nextLine();
+
+        Product p2 = new Product(productName);
+
+        // 3. Constructor with two arguments
+        System.out.println("Enter product name:");
+        String productName2 = sc.nextLine();
+
+        System.out.println("Enter product ID:");
+        int productId = sc.nextInt();
+        sc.nextLine();
+
+        Product p3 = new Product(productName2, productId);
+
+        // 4. Constructor with three arguments
+        System.out.println("Enter product name:");
+        String productName3 = sc.nextLine();
+
+        System.out.println("Enter product ID:");
+        int productId3 = sc.nextInt();
+
+        System.out.println("Enter product price:");
+        double price = sc.nextDouble();
+
+        Product p4 = new Product(productName3, productId3, price);
+
+        // Display Product details
+        System.out.println("\n--- Product Information ---");
+
+        p1.display();
+        p2.display();
+        p3.display();
+        p4.display();
+    }
+}
