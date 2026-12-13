@@ -1,0 +1,116 @@
+
+class Student {
+
+    private String name;
+    private int age;
+
+    // Getters
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    // Setters
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setAge(int age) {
+        if (age > 0) {
+            this.age = age;
+        } else {
+            System.out.println("Invalid age!");
+        }
+    }
+}
+
+class BankAccount {
+
+    private double balance;
+
+    // Getter
+    public double getBalance() {
+        return balance;
+    }
+
+    // Deposit method
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance = balance + amount;
+            System.out.println("Amount deposited: " + amount);
+        } else {
+            System.out.println("Negative or zero deposit not allowed!");
+        }
+    }
+
+    // Withdrawal method
+    public void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance = balance - amount;
+            System.out.println("Amount withdrawn: " + amount);
+        } else {
+            System.out.println("Invalid withdrawal amount!");
+        }
+    }
+}
+
+class Employee {
+
+    private double salary;
+
+    // Getter
+    public double getSalary() {
+        return salary;
+    }
+
+    // Validated setter
+    public void setSalary(double salary) {
+        if (salary > 0) {
+            this.salary = salary;
+        } else {
+            System.out.println("Invalid salary!");
+        }
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        // Student class
+        Student s = new Student();
+
+        s.setName("Satvika");
+        s.setAge(22);
+
+        System.out.println("Student Details:");
+        System.out.println("Name: " + s.getName());
+        System.out.println("Age: " + s.getAge());
+
+        System.out.println();
+
+        // BankAccount class
+        BankAccount b = new BankAccount();
+
+        System.out.println("Bank Account Details:");
+
+        b.deposit(5000);
+        b.deposit(-1000);
+        b.withdraw(2000);
+
+        System.out.println("Remaining Balance: " + b.getBalance());
+
+        System.out.println();
+
+        // Employee class
+        Employee e = new Employee();
+
+        e.setSalary(30000);
+        System.out.println("Employee Salary: " + e.getSalary());
+
+        e.setSalary(-5000);
+    }
+}
