@@ -1,0 +1,215 @@
+
+class Parent {
+
+    int age = 50;
+
+    Parent() {
+        System.out.println("Parent constructor");
+    }
+
+    void display() {
+        System.out.println("Parent class method");
+    }
+}
+
+class Child extends Parent {
+
+    int age = 22;
+
+    Child() {
+        super();
+        System.out.println("Child constructor");
+    }
+
+    void show() {
+
+        // Access parent class variable
+        System.out.println("Parent age: " + super.age);
+
+        // Access child class variable
+        System.out.println("Child age: " + this.age);
+
+        // Call parent class method
+        super.display();
+    }
+}
+
+class Main {
+
+    public static void main(String[] args) {
+
+        Child c = new Child();
+
+        c.show();
+    }
+}
+
+
+
+class Parent {
+
+    int age = 50;
+
+    Parent() {
+        System.out.println("Parent constructor");
+    }
+
+    void display() {
+        System.out.println("Parent class method");
+    }
+}
+
+class Child extends Parent {
+
+    int age = 22;
+
+    Child() {
+        super();
+
+        System.out.println("Child constructor");
+    }
+
+    void show() {
+
+        System.out.println("Parent age: " + super.age);
+
+        System.out.println("Child age: " + this.age);
+
+        super.display();
+    }
+}
+
+
+// 1. Multilevel inheritance constructor execution order
+
+class Animal {
+
+    Animal() {
+        System.out.println("Animal constructor");
+    }
+}
+
+class Dog extends Animal {
+
+    Dog() {
+        System.out.println("Dog constructor");
+    }
+}
+
+class Puppy extends Dog {
+
+    Puppy() {
+        System.out.println("Puppy constructor");
+    }
+}
+
+
+// 2. Person and Student using parent constructor initialization
+
+class Person {
+
+    String name;
+
+    Person(String name) {
+        this.name = name;
+    }
+}
+
+class Student extends Person {
+
+    int rollNo;
+
+    Student(String name, int rollNo) {
+
+        super(name);
+
+        this.rollNo = rollNo;
+    }
+
+    void displayStudent() {
+
+        System.out.println("Student Name: " + name);
+        System.out.println("Roll Number: " + rollNo);
+    }
+}
+
+
+// 3. Employee and Manager using super
+
+class Employee {
+
+    String name;
+    double salary;
+
+    Employee(String name, double salary) {
+
+        this.name = name;
+        this.salary = salary;
+    }
+}
+
+class Manager extends Employee {
+
+    String department;
+
+    Manager(String name, double salary, String department) {
+
+        super(name, salary);
+
+        this.department = department;
+    }
+
+    void displayManager() {
+
+        System.out.println("Manager Name: " + name);
+        System.out.println("Salary: " + salary);
+        System.out.println("Department: " + department);
+    }
+}
+
+
+// Main class
+
+class Main {
+
+    public static void main(String[] args) {
+
+        // Parent and Child: this and super
+
+        System.out.println("1. THIS AND SUPER");
+
+        Child c = new Child();
+        c.show();
+
+        System.out.println();
+
+
+        // Multilevel inheritance
+
+        System.out.println("2. MULTILEVEL CONSTRUCTOR ORDER");
+
+        Puppy p = new Puppy();
+
+        System.out.println();
+
+
+        // Person and Student
+
+        System.out.println("3. PERSON AND STUDENT");
+
+        Student s = new Student("Satvika", 101);
+        s.displayStudent();
+
+        System.out.println();
+
+
+        // Employee and Manager
+
+        System.out.println("4. EMPLOYEE AND MANAGER");
+
+        Manager m = new Manager("Rahul", 50000, "IT");
+        m.displayManager();
+
+    }
+}
+
