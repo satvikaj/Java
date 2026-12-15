@@ -1,0 +1,139 @@
+
+class Person {
+
+    void showPerson() {
+        System.out.println("Person: I am a person");
+    }
+}
+
+class Student extends Person {
+
+    void showStudent() {
+        System.out.println("Student: I am a student");
+    }
+}
+
+
+class Animal {
+
+    void eat() {
+        System.out.println("Animal: Animals can eat");
+    }
+}
+
+class Dog extends Animal {
+
+    void bark() {
+        System.out.println("Dog: Dogs can bark");
+    }
+}
+class Puppy extends Dog{
+    void sleep(){
+        System.out.println("Puppy is sleeping");
+    }
+}
+
+class Vehicle {
+
+    void start() {
+        System.out.println("Vehicle: Vehicle can start");
+    }
+}
+
+class Car extends Vehicle {
+
+    void drive() {
+        System.out.println("Car: Car can be driven");
+    }
+}
+
+
+class Employee {
+
+    void work() {
+        System.out.println("Employee: Employee does work");
+    }
+}
+
+class Manager extends Employee {
+
+    void manage() {
+        System.out.println("Manager: Manager manages employees");
+    }
+}
+
+class Cat extends Animal{
+    void meow(){
+        System.out.println("Cat is meowing");
+    }
+}
+
+class BankAccount {
+
+    double balance = 10000;
+
+    void displayBalance() {
+        System.out.println("Account Balance: " + balance);
+    }
+}
+
+class SavingsAccount extends BankAccount {
+
+    double interestRate = 5;
+
+    void calculateInterest() {
+
+        double interest = (balance * interestRate) / 100;
+
+        System.out.println("Interest Earned: " + interest);
+    }
+}
+class Main {
+
+    public static void main(String[] args) {
+
+        // Person and Student
+        Student s = new Student();
+        s.showPerson();
+        s.showStudent();
+
+        System.out.println();
+
+        // Animal and Dog
+        Dog d = new Dog();
+        d.eat();
+        d.bark();
+
+        System.out.println();
+        Puppy p=new Puppy();
+        p.eat();
+        p.bark();
+        p.sleep();
+        System.out.println();
+        // Vehicle and Car
+        Car c = new Car();
+        c.start();
+        c.drive();
+
+        System.out.println();
+
+        // Employee and Manager
+        Manager m = new Manager();
+        m.work();
+        m.manage();
+
+        
+        System.out.println();
+    
+        Cat ca=new Cat();
+        ca.eat();
+        ca.meow();
+        System.out.println();
+
+        SavingsAccount sa = new SavingsAccount();
+
+        sa.displayBalance();
+
+        sa.calculateInterest();
+    }
+}
