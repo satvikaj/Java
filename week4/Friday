@@ -1,0 +1,256 @@
+
+// 1. Printable Interface
+interface Printable {
+
+    void print();
+}
+
+class Document implements Printable {
+
+    @Override
+    public void print() {
+        System.out.println("Printing document");
+    }
+}
+
+// 2. Animal Interface
+interface Animal {
+
+    void sound();
+}
+
+class Dog implements Animal {
+
+    @Override
+    public void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+// 3. Vehicle Interface
+interface Vehicle {
+
+    void start();
+
+    void stop();
+}
+
+class Car implements Vehicle {
+
+    @Override
+    public void start() {
+        System.out.println("Car starts");
+    }
+
+    @Override
+    public void stop() {
+        System.out.println("Car stops");
+    }
+}
+
+// 4. Class Implementing Two Interfaces
+interface Camera {
+
+    void takePhoto();
+}
+
+interface MusicPlayer {
+
+    void playMusic();
+}
+
+class SmartPhone implements Camera, MusicPlayer {
+
+    @Override
+    public void takePhoto() {
+        System.out.println("Smartphone takes a photo");
+    }
+
+    @Override
+    public void playMusic() {
+        System.out.println("Smartphone plays music");
+    }
+}
+
+// 5. Class Implementing Three Interfaces
+interface PrintableFile {
+
+    void printFile();
+}
+
+interface Scannable {
+
+    void scan();
+}
+
+interface Fax {
+
+    void sendFax();
+}
+
+class OfficeMachine implements PrintableFile, Scannable, Fax {
+
+    @Override
+    public void printFile() {
+        System.out.println("Printing file");
+    }
+
+    @Override
+    public void scan() {
+        System.out.println("Scanning document");
+    }
+
+    @Override
+    public void sendFax() {
+        System.out.println("Sending fax");
+    }
+}
+
+// 6. Default Method in Interface
+interface Greeting {
+
+    void sayHello();
+
+    default void sayWelcome() {
+        System.out.println("Welcome to Java");
+    }
+}
+
+class Student implements Greeting {
+
+    @Override
+    public void sayHello() {
+        System.out.println("Hello Student");
+    }
+}
+
+// 7. Static Method in Interface
+interface Calculator {
+
+    static void add(int a, int b) {
+        System.out.println("Addition: " + (a + b));
+    }
+
+    void subtract(int a, int b);
+}
+
+class Calculation implements Calculator {
+
+    @Override
+    public void subtract(int a, int b) {
+        System.out.println("Subtraction: " + (a - b));
+    }
+}
+
+// 8. Payment Application
+interface Payment {
+
+    void pay();
+
+    default void paymentStatus() {
+        System.out.println("Payment processing completed");
+    }
+
+    static void paymentInfo() {
+        System.out.println("Welcome to the Payment Application");
+    }
+}
+
+class UPIPayment implements Payment {
+
+    @Override
+    public void pay() {
+        System.out.println("Payment through UPI");
+    }
+}
+
+class CardPayment implements Payment {
+
+    @Override
+    public void pay() {
+        System.out.println("Payment through Card");
+    }
+}
+
+class CashPayment implements Payment {
+
+    @Override
+    public void pay() {
+        System.out.println("Payment through Cash");
+    }
+}
+
+// Main Class
+public class Main {
+
+    public static void main(String[] args) {
+
+        // 1. Printable
+        System.out.println("----- Printable -----");
+
+        Printable p = new Document();
+        p.print();
+
+        // 2. Animal
+        System.out.println("\n----- Animal -----");
+
+        Animal a = new Dog();
+        a.sound();
+
+        // 3. Vehicle
+        System.out.println("\n----- Vehicle -----");
+
+        Vehicle v = new Car();
+        v.start();
+        v.stop();
+
+        // 4. Two Interfaces
+        System.out.println("\n----- Two Interfaces -----");
+
+        SmartPhone phone = new SmartPhone();
+        phone.takePhoto();
+        phone.playMusic();
+
+        // 5. Three Interfaces
+        System.out.println("\n----- Three Interfaces -----");
+
+        OfficeMachine machine = new OfficeMachine();
+        machine.printFile();
+        machine.scan();
+        machine.sendFax();
+
+        // 6. Default Method
+        System.out.println("\n----- Default Method -----");
+
+        Greeting g = new Student();
+        g.sayHello();
+        g.sayWelcome();
+
+        // 7. Static Method
+        System.out.println("\n----- Static Method -----");
+
+        Calculator.add(10, 20);
+
+        Calculation c = new Calculation();
+        c.subtract(30, 10);
+
+        // 8. Payment Application
+        System.out.println("\n----- Payment Application -----");
+
+        Payment.paymentInfo();
+
+        Payment payment;
+
+        payment = new UPIPayment();
+        payment.pay();
+        payment.paymentStatus();
+
+        payment = new CardPayment();
+        payment.pay();
+        payment.paymentStatus();
+
+        payment = new CashPayment();
+        payment.pay();
+        payment.paymentStatus();
+    }
+}
