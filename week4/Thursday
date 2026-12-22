@@ -1,0 +1,214 @@
+
+// 1. Abstract Animal Class
+abstract class Animal {
+
+    Animal() {
+        System.out.println("Animal constructor");
+    }
+
+    abstract void sound();
+
+    void eat() {
+        System.out.println("Animal is eating");
+    }
+}
+
+class Dog extends Animal {
+
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+// 2. Abstract Shape Class
+abstract class Shape {
+
+    abstract void calculateArea();
+}
+
+class Circle extends Shape {
+
+    double radius = 5;
+
+    @Override
+    void calculateArea() {
+        double area = 3.14 * radius * radius;
+        System.out.println("Circle Area: " + area);
+    }
+}
+
+class Rectangle extends Shape {
+
+    int length = 10;
+    int breadth = 5;
+
+    @Override
+    void calculateArea() {
+        int area = length * breadth;
+        System.out.println("Rectangle Area: " + area);
+    }
+}
+
+// 3. Abstract Vehicle Class
+abstract class Vehicle {
+
+    abstract void start();
+
+    abstract void stop();
+
+    void fuel() {
+        System.out.println("Vehicle needs fuel");
+    }
+}
+
+class Car extends Vehicle {
+
+    @Override
+    void start() {
+        System.out.println("Car starts");
+    }
+
+    @Override
+    void stop() {
+        System.out.println("Car stops");
+    }
+}
+
+// 4. Abstract Employee Class
+abstract class Employee {
+
+    abstract void calculateSalary();
+
+    void work() {
+        System.out.println("Employee is working");
+    }
+}
+
+class Manager extends Employee {
+
+    @Override
+    void calculateSalary() {
+        System.out.println("Manager salary: 50000");
+    }
+}
+
+// 5. Abstract Class with Constructor
+abstract class Bank {
+
+    Bank() {
+        System.out.println("Bank constructor called");
+    }
+
+    abstract void interest();
+
+    void display() {
+        System.out.println("Welcome to the Bank");
+    }
+}
+
+class SBI extends Bank {
+
+    @Override
+    void interest() {
+        System.out.println("SBI interest rate: 7%");
+    }
+}
+
+// 6. Banking System using Abstract Account Class
+abstract class Account {
+
+    double balance;
+
+    Account(double balance) {
+        this.balance = balance;
+    }
+
+    abstract void calculateInterest();
+
+    void displayBalance() {
+        System.out.println("Account Balance: " + balance);
+    }
+}
+
+class SavingsAccount extends Account {
+
+    SavingsAccount(double balance) {
+        super(balance);
+    }
+
+    @Override
+    void calculateInterest() {
+        double interest = balance * 0.07;
+        System.out.println("Savings Account Interest: " + interest);
+    }
+}
+
+class CurrentAccount extends Account {
+
+    CurrentAccount(double balance) {
+        super(balance);
+    }
+
+    @Override
+    void calculateInterest() {
+        System.out.println("Current Account: No interest");
+    }
+}
+
+// Main Class
+public class Main {
+
+    public static void main(String[] args) {
+
+        // 1. Animal
+        System.out.println("----- Animal -----");
+
+        Animal a = new Dog();
+        a.sound();
+        a.eat();
+
+        // 2. Shape
+        System.out.println("\n----- Shape -----");
+
+        Shape s1 = new Circle();
+        Shape s2 = new Rectangle();
+
+        s1.calculateArea();
+        s2.calculateArea();
+
+        // 3. Vehicle
+        System.out.println("\n----- Vehicle -----");
+
+        Vehicle v = new Car();
+        v.start();
+        v.stop();
+        v.fuel();
+
+        // 4. Employee
+        System.out.println("\n----- Employee -----");
+
+        Employee e = new Manager();
+        e.calculateSalary();
+        e.work();
+
+        // 5. Abstract Class Constructor
+        System.out.println("\n----- Abstract Class Constructor -----");
+
+        Bank b = new SBI();
+        b.interest();
+        b.display();
+
+        // 6. Banking System
+        System.out.println("\n----- Banking System -----");
+
+        Account acc1 = new SavingsAccount(50000);
+        Account acc2 = new CurrentAccount(100000);
+
+        acc1.displayBalance();
+        acc1.calculateInterest();
+
+        acc2.displayBalance();
+        acc2.calculateInterest();
+    }
+}
